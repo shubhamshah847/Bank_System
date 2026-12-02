@@ -3,11 +3,19 @@ import mongoose from "mongoose";
 
 const accountCreateController = async(req,res)=>{
     const user = req.user
+    if(!user){
+        return res.status(400).json({
+            message:"input invalid"
+        })
+    }
     try {
         const account = await accountModel.create({
             user:user._id
 
         })
+        if(!account){
+            return res.status(500).json({message:"account not created"})
+        }
         res.status(200).json({
             message:"account created",
             account
@@ -63,7 +71,7 @@ const getAccountBalance = async(req,res)=>{
 catch(err){
     console.log(err)
     res.status(500).json({
-        message:"sorry something went wrong"
+        message:"unable to get the Account balance"
         
     })
 }

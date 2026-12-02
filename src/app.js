@@ -1,4 +1,5 @@
 import express from 'express'
+import mongoose from 'mongoose'
 import router from './routes/auth.routes.js'
 import accountRoute from './routes/account.routes.js'
 import transactionRoute from './routes/transaction.routes.js'
@@ -11,5 +12,6 @@ app.use(cookieParser())
 app.use('/auth',router)
 app.use('/',accountRoute)
 app.use('/',transactionRoute)
+
 
 export default app ;

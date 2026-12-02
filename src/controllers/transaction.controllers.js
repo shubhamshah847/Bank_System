@@ -41,7 +41,7 @@ const transactionController = async()=>{
     })
     if(!fromUserAccount || !toUserAccount){
         return res.json(400).json({
-            message:"fromUserAccount and fromToAccount Invalid"
+            message:"fromUserAccount or fromToAccount Invalid"
         })
     }
     /**
@@ -70,7 +70,8 @@ const transactionController = async()=>{
        return res.status(500).json({
             message:"trasaction is reversed "
         })
-    }
+    } 
+    //Transaction is reversed means a previously completed transaction is undone, and the system restores the previous state.
 
 
     /**
